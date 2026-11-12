@@ -1,0 +1,34 @@
+{
+  "geofences": [
+    {
+      "name": "Halte Bundaran HI",
+      "latitude": -6.1952,
+      "longitude": 106.8231,
+      "radius_m": 50
+    },
+    {
+      "name": "Halte Harmoni",
+      "latitude": -6.1665,
+      "longitude": 106.8138,
+      "radius_m": 50
+    },
+    {
+      "name": "Halte Blok M",
+      "latitude": -6.2444,
+      "longitude": 106.7972,
+      "radius_m": 50
+    },
+    {
+      "name": "Halte Kota",
+      "latitude": -6.1378,
+      "longitude": 106.8131,
+      "radius_m": 50
+    },
+    {
+      "name": "Halte Monas",
+      "latitude": -6.1754,
+      "longitude": 106.8272,
+      "radius_m": 50
+    }
+  ]
+}

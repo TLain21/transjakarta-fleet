@@ -1,0 +1,76 @@
+{
+	"info": {
+		"_postman_id": "f1a2b3c4-d5e6-7890-abcd-ef1234567890",
+		"name": "Transjakarta Fleet Management API",
+		"description": "API collection for the Transjakarta Fleet Management System.\n\nEndpoints:\n- GET latest vehicle location\n- GET vehicle location history\n- GET health check",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "vehicle_id",
+			"value": "B1234XYZ",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": ["{{base_url}}"],
+					"path": ["health"]
+				},
+				"description": "Returns {\"status\": \"ok\"} when the server is running."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Latest Vehicle Location",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/vehicles/{{vehicle_id}}/location",
+					"host": ["{{base_url}}"],
+					"path": ["vehicles", "{{vehicle_id}}", "location"]
+				},
+				"description": "Returns the most recent GPS location for the specified vehicle.\n\nResponse:\n```json\n{\n  \"vehicle_id\": \"B1234XYZ\",\n  \"latitude\": -6.2088,\n  \"longitude\": 106.8456,\n  \"timestamp\": 1715003456\n}\n```"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Vehicle Location History",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/vehicles/{{vehicle_id}}/history?start=1715000000&end=1999999999",
+					"host": ["{{base_url}}"],
+					"path": ["vehicles", "{{vehicle_id}}", "history"],
+					"query": [
+						{
+							"key": "start",
+							"value": "1715000000",
+							"description": "Unix timestamp — beginning of the range"
+						},
+						{
+							"key": "end",
+							"value": "1999999999",
+							"description": "Unix timestamp — end of the range"
+						}
+					]
+				},
+				"description": "Returns all stored locations for the vehicle within the given [start, end] unix-timestamp range.\n\nResponse: array of location objects."
+			},
+			"response": []
+		}
+	]
+}
