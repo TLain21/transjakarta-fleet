@@ -28,6 +28,8 @@ services:
       POSTGRES_USER: fleet
       POSTGRES_PASSWORD: fleet
       POSTGRES_DB: fleet
+      TZ: Asia/Jakarta
+      PGTZ: Asia/Jakarta
     ports:
       - "5432:5432"
     volumes:
@@ -74,6 +76,7 @@ services:
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
       API_PORT: "8080"
       GEOFENCE_CONFIG: config/geofences.json
+      TZ: Asia/Jakarta
     depends_on:
       postgres:
         condition: service_healthy
@@ -95,6 +98,7 @@ services:
     container_name: fleet-worker
     environment:
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      TZ: Asia/Jakarta
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -112,6 +116,7 @@ services:
     container_name: fleet-publisher
     environment:
       MQTT_BROKER: tcp://mosquitto:1883
+      TZ: Asia/Jakarta
     depends_on:
       mosquitto:
         condition: service_healthy
