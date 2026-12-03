@@ -63,7 +63,7 @@ Layanan backend untuk sistem manajemen armada Transjakarta yang menerima data lo
 ### 1. Clone repository
 
 ```bash
-git clone https://github.com/<username>/transjakarta_fleet.git
+git clone https://github.com/TLain21/transjakarta_fleet.git
 cd transjakarta_fleet
 ```
 
